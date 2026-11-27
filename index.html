@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بۆ نازەنینم · جەژنی لەدایکبوونت پیرۆز</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg-page: #fdfbf7;
+  --bg-surface: #f6f1e9;
+  --bg-card: #ffffff;
+  --bg-paper: #fffdf9;
+  --ink-primary: #2a2124;
+  --ink-secondary: #5e5155;
+  --ink-muted: #8a7b80;
+  --accent: #8e3b46;
+  --accent-hover: #732d37;
+  --accent-soft: #f5e6e8;
+  --gold: #c59b5f;
+  --gold-soft: #f7efe2;
+  --border: #e6ddd2;
+  --border-strong: #d4c6b6;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 10px rgba(42, 33, 36, 0.04);
+  --shadow-md: 0 12px 32px rgba(42, 33, 36, 0.08);
+  --shadow-lg: 0 24px 60px rgba(42, 33, 36, 0.18);
+  --font-sans: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-serif: "Noto Naskh Arabic", "Vazirmatn", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Layout Containers */
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.section-bordered {
+  border-bottom: 1px solid var(--border);
+}
+
+.section-surface {
+  background-color: var(--bg-surface);
+}
+
+.section-pad {
+  padding-block: 4.5rem;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(253, 251, 247, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.25rem;
+  gap: 1rem;
+}
+
+.brand-wordmark {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-sm {
+  padding: 0.45rem 0.95rem;
+  font-size: 0.875rem;
+}
+
+.btn-xs {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--gold-soft);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background-color: #efe2ce;
+}
+
+.btn-secondary.is-playing {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-surface);
+}
+
+.icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+
+.icon-sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Hero Section */
+.hero-container {
+  padding-block: 3.5rem 4rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-kicker {
+  display: inline-block;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.28;
+  margin: 0 0 1.1rem;
+  color: var(--ink-primary);
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--ink-secondary);
+  margin: 0 0 2rem;
+  max-width: 54ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.hero-image-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 8px solid #ffffff;
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 4 / 5;
+  background-color: var(--bg-surface);
+}
+
+.hero-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Milestones Strip */
+.milestones-strip {
+  margin-top: 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.milestone-item {
+  padding: 1.35rem 1.5rem;
+  text-align: center;
+  border-inline-end: 1px solid var(--border);
+}
+
+.milestone-item:last-child {
+  border-inline-end: none;
+}
+
+.milestone-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.milestone-value {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Section Typography */
+.section-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-lead {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
+
+/* Love Letter Section */
+.letter-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.sidebar-note {
+  margin: 1.25rem 0 1.75rem;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
+
+.letter-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.letter-meta-text p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.letter-paper {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 2.75rem 2.5rem;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.letter-salutation {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 1.25rem;
+}
+
+.letter-paragraph {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 2;
+  margin: 0 0 1.15rem;
+  color: var(--ink-primary);
+}
+
+.letter-closing {
+  margin-top: 2rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.letter-sealed-box {
+  text-align: center;
+  padding-block: 3rem;
+}
+
+.wax-seal {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #a84452, #6e242e);
+  color: #f7efe2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(142, 59, 70, 0.35);
+  margin-bottom: 1rem;
+}
+
+/* Memories Grid */
+.memories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.memory-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-align: right;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.memory-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.memory-thumb {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.memory-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.memory-card:hover .memory-thumb img {
+  transform: scale(1.04);
+}
+
+.memory-body {
+  padding: 1.25rem;
+}
+
+.memory-date {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.memory-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.memory-excerpt {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Candle Section */
+.candle-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.cake-image-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 6px solid #ffffff;
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 4 / 4;
+}
+
+.cake-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.candle-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.candle-desc {
+  margin: 0.85rem 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
+
+.candle-ritual-box {
+  margin-block: 1.75rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-page);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.candle-svg-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: transform 0.2s ease;
+}
+
+.candle-svg-btn:hover {
+  transform: scale(1.06);
+}
+
+.candle-svg {
+  width: 84px;
+  height: 114px;
+}
+
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(-1deg); }
+  50% { transform: scale(1.05, 0.96) rotate(1.5deg); }
+}
+
+#candle-flame {
+  transform-origin: 40px 36px;
+  animation: flicker 1.6s infinite ease-in-out;
+}
+
+.candle-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.secret-promise-box {
+  background-color: var(--accent-soft);
+  border: 1px solid #e4c1c6;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  width: 100%;
+}
+
+.secret-promise-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 0.4rem;
+}
+
+.secret-promise-text {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  margin: 0 0 0.85rem;
+  color: var(--ink-primary);
+}
+
+.candle-footer-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+/* Reasons & Wishes */
+.wishes-layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.reasons-list {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.reason-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.reason-number {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.2;
+}
+
+.reason-title {
+  margin: 0 0 0.3rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.reason-text {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.wish-form {
+  margin-top: 1.75rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+}
+
+.form-field {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--ink-primary);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  font-size: 0.92rem;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.form-error {
+  margin: 0 0 0.85rem;
+  color: #b91c1c;
+  font-size: 0.85rem;
+}
+
+.form-submit-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wishes-list {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wish-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+}
+
+.wish-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+
+.wish-author {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.wish-date {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.wish-message {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+}
+
+/* Footer */
+.site-footer {
+  padding-block: 2rem;
+  background-color: var(--bg-surface);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-link,
+.footer-action {
+  color: var(--accent);
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* Lightbox Modal */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(24, 18, 20, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.lightbox-dialog {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 780px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.lightbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.lightbox-meta {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.icon-btn,
+.nav-square-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-page);
+  cursor: pointer;
+}
+
+.lightbox-media {
+  background-color: #161213;
+  max-height: 62vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lightbox-media img {
+  max-height: 62vh;
+  width: auto;
+  object-fit: contain;
+}
+
+.lightbox-footer {
+  padding: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lightbox-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+.lightbox-caption {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.lightbox-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Personalize Slide-Over Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background-color: rgba(24, 18, 20, 0.55);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer-panel {
+  width: 100%;
+  max-width: 520px;
+  height: 100%;
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+}
+
+.drawer-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: var(--bg-card);
+}
+
+.drawer-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+}
+
+.drawer-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.drawer-tabs-wrap {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding-inline: 1.5rem;
+}
+
+.drawer-tabs {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.drawer-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.8rem 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.drawer-tab.is-active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.drawer-upload-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.drawer-upload-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.drawer-divider-group {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.drawer-memories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.drawer-memory-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.drawer-memory-top {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.drawer-memory-preview {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.drawer-footer {
+  padding: 1rem 1.5rem;
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border);
+}
+
+.drawer-copy-notice {
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  color: #15803d;
+  font-weight: 600;
+}
+
+.drawer-footer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.drawer-footer-right {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .main-nav {
+    display: none;
+  }
+
+  .hero-grid,
+  .letter-layout,
+  .candle-layout,
+  .wishes-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .milestones-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .milestone-item:nth-child(2) {
+    border-inline-end: none;
+  }
+
+  .milestone-item:nth-child(1),
+  .milestone-item:nth-child(2) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .memories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .memories-grid,
+  .form-grid-2,
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .letter-paper {
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" id="brand-wordmark" class="brand-wordmark">
+          بۆ نازەنینم
+        </a>
+
+        <nav aria-label="بەشەکانی پەڕە" class="main-nav">
+          <a href="#top" class="nav-link">سەرەتا</a>
+          <a href="#letter" class="nav-link">نامەی دڵ</a>
+          <a href="#memories" class="nav-link">یادگارییەکان</a>
+          <a href="#wishes" class="nav-link">ئاواتەکان</a>
+        </nav>
+
+        <div class="header-action">
+          <button type="button" id="open-personalize-btn" class="btn btn-primary btn-sm">
+            دەستکاریکردن
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section id="top" class="section-bordered">
+        <div class="container hero-container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div>
+                <div id="hero-kicker" class="hero-kicker"></div>
+                <h1 id="hero-title" class="hero-title"></h1>
+                <p id="hero-subtitle" class="hero-subtitle"></p>
+              </div>
+
+              <div class="hero-actions">
+                <a href="#letter" class="btn btn-primary">
+                  خوێندنەوەی نامەکەت
+                </a>
+                <button type="button" id="music-toggle-btn" class="btn btn-secondary">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                  </svg>
+                  <span id="music-toggle-label">لێدانی ئاوازی لەدایکبوون</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-media-col">
+              <div id="hero-image-frame" class="hero-image-frame"></div>
+            </div>
+          </div>
+
+          <!-- 4-Column Milestone Strip -->
+          <div class="milestones-strip">
+            <div class="milestone-item">
+              <p class="milestone-label">ڕۆژەکانی پێکەوەبوون</p>
+              <p id="stat-days" class="milestone-value tabular-nums"></p>
+            </div>
+            <div class="milestone-item">
+              <p class="milestone-label">ساڵی جەژنی پێکەوەبوون</p>
+              <p id="stat-years" class="milestone-value tabular-nums"></p>
+            </div>
+            <div class="milestone-item">
+              <p class="milestone-label">یادگاری تۆمارکراو</p>
+              <p id="stat-memories" class="milestone-value tabular-nums"></p>
+            </div>
+            <div class="milestone-item">
+              <p class="milestone-label">پەیام و ئاواتەکان</p>
+              <p id="stat-wishes" class="milestone-value tabular-nums"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Love Letter Section -->
+      <section id="letter" class="section-bordered section-surface">
+        <div class="container section-pad">
+          <div class="letter-layout">
+            <div class="letter-sidebar">
+              <div>
+                <p class="section-kicker">بەشی یەکەم · نامەی تایبەت</p>
+                <h2 id="letter-heading" class="section-title"></h2>
+              </div>
+
+              <p class="sidebar-note">
+                ئەم وشانە تەنها بۆ تۆ نووسراون، تا هەمیشە لەبیرت بێت چەندە گرنگ و
+                بەنرخیت لە ژیانمدا.
+              </p>
+
+              <div class="letter-meta-bar">
+                <div class="letter-meta-text">
+                  <p id="letter-meta-sender"></p>
+                  <p id="letter-meta-date"></p>
+                </div>
+                <button
+                  type="button"
+                  id="seal-toggle-btn"
+                  aria-pressed="false"
+                  class="btn btn-outline btn-xs"
+                >
+                  داخستنی زەرفەکە
+                </button>
+              </div>
+            </div>
+
+            <div class="letter-main">
+              <article id="letter-article" class="letter-paper"></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Memory Gallery Section -->
+      <section id="memories" class="section-bordered">
+        <div class="container section-pad">
+          <div class="section-header-row">
+            <div>
+              <p class="section-kicker">بەشی دووەم · ئەرشیفی ساتە جوانەکان</p>
+              <h2 class="section-title">گەلەری یادگارییەکانمان</h2>
+            </div>
+            <p class="section-lead">
+              هەر وێنەیەک چیرۆکێکی بچووکی نێوانمانە؛ کلیک لەسەر هەر وێستگەیەک بکە
+              بۆ بینینی تەواوی وێنە و وردەکارییەکەی.
+            </p>
+          </div>
+
+          <div id="memories-grid" class="memories-grid"></div>
+        </div>
+      </section>
+
+      <!-- Candle & Secret Promise Section -->
+      <section id="candle" class="section-bordered section-surface">
+        <div class="container section-pad">
+          <div class="candle-layout">
+            <div class="candle-photo-col">
+              <div id="cake-image-frame" class="cake-image-frame"></div>
+            </div>
+
+            <div class="candle-card">
+              <div class="candle-intro">
+                <p class="section-kicker">بەشی سێیەم · مۆمی ئاوات</p>
+                <h2 class="section-title">ئاواتێک بخوازە و مۆمەکە بکوژێنەرەوە</h2>
+                <p class="candle-desc">
+                  پێش ئەوەی کلیک لەسەر مۆمەکە بکەیت، چاوەکانت دابخە و جوانترین
+                  ئاواتی ئەمساڵت لە دڵتدا بڵێ؛ دوای کوژاندنەوەی مۆمەکە، بەڵێنی
+                  ئەمساڵی من دەردەکەوێت.
+                </p>
+              </div>
+
+              <div class="candle-ritual-box">
+                <button
+                  type="button"
+                  id="candle-svg-btn"
+                  class="candle-svg-btn"
+                  aria-label="کوژاندنەوەی مۆمی لەدایکبوون"
+                >
+                  <svg viewBox="0 0 80 110" class="candle-svg" fill="none">
+                    <circle
+                      id="candle-glow"
+                      cx="40"
+                      cy="26"
+                      r="18"
+                      fill="#F59E0B"
+                      opacity="0.18"
+                    ></circle>
+                    <g id="candle-flame">
+                      <path
+                        d="M40 12C40 12 49 23 49 30C49 35 45 39 40 39C35 39 31 35 31 30C31 23 40 12 40 12Z"
+                        fill="#D97706"
+                      ></path>
+                      <path
+                        d="M40 19C40 19 45 26 45 31C45 34 42.8 36.5 40 36.5C37.2 36.5 35 34 35 31C35 26 40 19 40 19Z"
+                        fill="#FEF3C7"
+                      ></path>
+                    </g>
+                    <g
+                      id="candle-smoke"
+                      opacity="0.55"
+                      stroke="#5E5457"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      hidden
+                    >
+                      <path d="M40 35C37 29 43 24 39 17"></path>
+                      <path d="M44 33C47 28 43 23 46 18"></path>
+                    </g>
+                    <line
+                      x1="40"
+                      y1="38"
+                      x2="40"
+                      y2="46"
+                      stroke="#292524"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    ></line>
+                    <rect
+                      x="31"
+                      y="46"
+                      width="18"
+                      height="50"
+                      rx="4"
+                      fill="#E7D8B9"
+                      stroke="#C7B28B"
+                      stroke-width="1.2"
+                    ></rect>
+                    <ellipse cx="40" cy="97" rx="26" ry="4" fill="#D6CECE"></ellipse>
+                  </svg>
+                </button>
+
+                <div id="candle-status-area" class="candle-status-area"></div>
+              </div>
+
+              <div class="candle-footer-meta">
+                <span id="candle-beloved-meta"></span>
+                <span id="candle-date-meta"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reasons & Wishes Section -->
+      <section id="wishes" class="section-bordered">
+        <div class="container section-pad">
+          <div class="wishes-layout">
+            <!-- Editorial Numbered Reasons -->
+            <div class="reasons-col">
+              <div>
+                <p class="section-kicker">بەشی چوارەم · چوار هۆکار لە هەزاران</p>
+                <h2 class="section-title">بۆچی تۆ تایبەتیت لای من</h2>
+              </div>
+              <div id="reasons-list" class="reasons-list"></div>
+            </div>
+
+            <!-- Wishes Wall & Form -->
+            <div class="wishes-col">
+              <div>
+                <p class="section-kicker">تۆماری پیرۆزباییەکان</p>
+                <h2 id="wishes-heading" class="section-title"></h2>
+              </div>
+
+              <form id="wish-form" class="wish-form">
+                <div class="form-field">
+                  <label for="wish-author" class="form-label">ناوی تۆ</label>
+                  <input
+                    id="wish-author"
+                    type="text"
+                    class="form-input"
+                    placeholder="نموونە: هاوڕێکەت یان ناوی خۆت"
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="wish-message" class="form-label">
+                    پەیامی پیرۆزبایی یان ئاواتێک
+                  </label>
+                  <textarea
+                    id="wish-message"
+                    rows="3"
+                    class="form-textarea"
+                    placeholder="پیرۆزباییەکەت لێرە بنووسە..."
+                  ></textarea>
+                </div>
+
+                <p id="wish-error" role="alert" class="form-error" hidden></p>
+
+                <div class="form-submit-row">
+                  <button type="submit" class="btn btn-primary">
+                    زیادکردنی پیرۆزبایی
+                  </button>
+                </div>
+              </form>
+
+              <div id="wishes-list" class="wishes-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div id="footer-attribution" class="footer-attribution"></div>
+        <div class="footer-links">
+          <a href="#top" class="footer-link">گەڕانەوە بۆ سەرەوە</a>
+          <button type="button" id="footer-personalize-btn" class="footer-action">
+            دەستکاریکردنی پەڕە
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Memory Lightbox Modal -->
+  <div
+    id="lightbox-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="پیشاندانی وێنەی یادگاری"
+    class="lightbox-backdrop"
+    hidden
+  >
+    <div id="lightbox-dialog" class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div id="lightbox-meta" class="lightbox-meta"></div>
+        <button
+          type="button"
+          id="lightbox-close-btn"
+          aria-label="داخستنی پەنجەرەی وێنە"
+          class="icon-btn"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="lightbox-media" class="lightbox-media"></div>
+
+      <div class="lightbox-footer">
+        <div class="lightbox-caption-wrap">
+          <h3 id="lightbox-title" class="lightbox-title"></h3>
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+        <div class="lightbox-nav">
+          <button
+            type="button"
+            id="lightbox-prev-btn"
+            aria-label="یادگاری پێشوو"
+            class="nav-square-btn"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="lightbox-next-btn"
+            aria-label="یادگاری دواتر"
+            class="nav-square-btn"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personalize Slide-Over Drawer -->
+  <div
+    id="personalize-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="دەستکاریکردنی پیرۆزبایی"
+    class="drawer-backdrop"
+    hidden
+  >
+    <div id="drawer-panel" class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title">دەستکاریکردنی زانیارییەکان</h2>
+          <p class="drawer-subtitle">
+            ناو، نامە، وێنە و بەروارەکان بە دڵی خۆت بگۆڕە
+          </p>
+        </div>
+        <button
+          type="button"
+          id="drawer-close-btn"
+          aria-label="داخستنی پەنجەرەی دەستکاری"
+          class="icon-btn"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-tabs-wrap">
+        <div class="drawer-tabs" role="tablist">
+          <button type="button" role="tab" data-tab="general" aria-selected="true" class="drawer-tab is-active">
+            زانیاری گشتی
+          </button>
+          <button type="button" role="tab" data-tab="letter" aria-selected="false" class="drawer-tab">
+            نامە و بەڵێن
+          </button>
+          <button type="button" role="tab" data-tab="memories" aria-selected="false" class="drawer-tab">
+            وێنە و یادگاری
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-body">
+        <p id="drawer-upload-error" role="alert" class="drawer-error" hidden></p>
+
+        <!-- Tab: General -->
+        <div id="tab-panel-general" class="tab-panel">
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="input-beloved-name" class="form-label">ناوی خۆشەویستەکەت</label>
+              <input id="input-beloved-name" type="text" class="form-input" />
+            </div>
+            <div class="form-field">
+              <label for="input-sender-name" class="form-label">ناوی تۆ (نێردەر)</label>
+              <input id="input-sender-name" type="text" class="form-input" />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-field">
+              <label for="input-birthday-label" class="form-label">ڕۆژی لەدایکبوون</label>
+              <input id="input-birthday-label" type="text" class="form-input" />
+            </div>
+            <div class="form-field">
+              <label for="input-start-date" class="form-label">سەرەتای پێکەوەبوون</label>
+              <input id="input-start-date" type="date" class="form-input" />
+            </div>
+            <div class="form-field">
+              <label for="input-celebrated-years" class="form-label">ژمارەی ساڵەکان</label>
+              <input id="input-celebrated-years" type="number" min="1" max="99" class="form-input" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="input-hero-title" class="form-label">سەردێڕی سەرەکی</label>
+            <input id="input-hero-title" type="text" class="form-input" />
+          </div>
+
+          <div class="form-field">
+            <label for="input-hero-subtitle" class="form-label">پێشەکی سەرەکی</label>
+            <textarea id="input-hero-subtitle" rows="3" class="form-textarea"></textarea>
+          </div>
+
+          <div class="drawer-upload-row">
+            <span class="form-label">وێنەی سەرەکی پەڕە</span>
+            <div class="drawer-upload-actions">
+              <label class="btn btn-outline btn-xs file-label">
+                <span>گۆڕینی وێنە</span>
+                <input id="input-hero-photo" type="file" accept="image/*" class="sr-only" />
+              </label>
+              <button type="button" id="reset-hero-photo-btn" class="btn btn-outline btn-xs" hidden>
+                وێنەی بنەڕەتی
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Letter -->
+        <div id="tab-panel-letter" class="tab-panel" hidden>
+          <div class="form-field">
+            <label for="input-letter-salutation" class="form-label">سەرەتای نامە</label>
+            <input id="input-letter-salutation" type="text" class="form-input" />
+          </div>
+
+          <div class="form-field">
+            <label for="input-letter-body" class="form-label">
+              دەقی نامەکەت (بۆ پەرەگرافی نوێ، هێڵێکی بەتاڵ جێبهێڵە)
+            </label>
+            <textarea id="input-letter-body" rows="8" class="form-textarea"></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="input-letter-closing" class="form-label">کۆتایی نامە</label>
+            <input id="input-letter-closing" type="text" class="form-input" />
+          </div>
+
+          <div class="drawer-divider-group">
+            <label for="input-secret-promise" class="form-label">
+              پەیامی نهێنی دوای کوژاندنەوەی مۆمەکە
+            </label>
+            <textarea id="input-secret-promise" rows="3" class="form-textarea"></textarea>
+          </div>
+        </div>
+
+        <!-- Tab: Memories -->
+        <div id="tab-panel-memories" class="tab-panel" hidden>
+          <div id="drawer-memories-list" class="drawer-memories-list"></div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <p id="drawer-copy-notice" class="drawer-copy-notice" hidden></p>
+
+        <div class="drawer-footer-actions">
+          <button type="button" id="drawer-reset-btn" class="btn btn-outline btn-xs">
+            گەڕاندنەوە بۆ سەرەتا
+          </button>
+
+          <div class="drawer-footer-right">
+            <button type="button" id="drawer-copy-link-btn" class="btn btn-outline btn-xs">
+              کۆپیکردنی لینک
+            </button>
+            <button type="button" id="drawer-save-close-btn" class="btn btn-primary btn-xs">
+              پاشەکەوت و داخستن
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(() => {
+  const STORAGE_KEY = "kurdish_birthday_tribute_v1";
+
+  const DEFAULT_DATA = {
+    belovedName: "نازەنین",
+    senderName: "هاوڕێ و خۆشەویستت",
+    birthdayLabel: "١٥ی تشرینی دووەم",
+    startDate: "2022-05-14",
+    celebratedYears: 4,
+    heroTitle: "جەژنی لەدایکبوونت پیرۆز بێت، جوانترین بەشی ژیانم",
+    heroSubtitle:
+      "ئەم پەڕەیە دیارییەکی بچووکە بۆ یادی ئەو ڕۆژەی جیهان بە هاتنی تۆ ڕووناکتر بوو. سوپاس بۆ هەموو ساتە خۆشەکانمان.",
+    heroImage:
+      "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80",
+    cakeImage:
+      "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=900&q=80",
+    letterSalutation: "نازەنینە شیرینەکەم،",
+    letterBody:
+      "ئەمڕۆ تەنها ڕۆژی لەدایکبوونی تۆ نییە، بەڵکو جەژنی ئەو ڕۆژەیە کە جوانترین مرۆڤ پێی نایە نێو ئەم ژیانەوە و دواتر بوو بە هەموو دنیای من.\n\nلەو ڕۆژەوەی تۆم ناسیوە، هەموو وردەکارییە سادەکانی ڕۆژگار مانایەکی قووڵتریان پەیدا کردووە. پێکەنینەکانت ئارامی دەبەخشن بە دڵم و بوونت هێزێکی بێسنوورم پێ دەدات.\n\nئاواتەخوازم ئەم ساڵە نوێیەی تەمەنت پڕ بێت لە تەندروستی، سەرکەوتن، و بەدیهاتنی هەموو ئەو خەونانەی لە دڵتدایە. من هەمیشە لە تەنیشتت دەمێنمەوە.",
+    letterClosing: "بە هەموو خۆشەویستیمەوە،",
+    secretPromise:
+      "بەڵێن بێت لەم ساڵە نوێیەدا زیاتر لە جاران دڵت خۆش بکەم، پێکەوە گەشت بکەین و هەموو خەونە بچووک و گەورەکانمان بکەین بە ڕاستی.",
+    reasons: [
+      {
+        title: "میهرەبانی و دڵپاکیت",
+        text: "شێوازی گرنگیدانت بە دەوروبەر و دڵە گەورەکەت هەمیشە سەرسامم دەکات."
+      },
+      {
+        title: "پێکەنینە پڕ لە ژیانەکەت",
+        text: "تەنها یەک زەردەخەنەی تۆ بەسە بۆ ئەوەی ماندوێتی هەموو ڕۆژێکم لەبیر بچێتەوە."
+      },
+      {
+        title: "پاڵپشتی بەردەوامت",
+        text: "لە هەموو بارودۆخێکدا باشترین هاوڕێ و پشتیوانی من بوویت."
+      },
+      {
+        title: "تێگەیشتن و ئارامیت",
+        text: "لەگەڵ تۆدا تەنانەت بێدەنگییش چێژبەخش و پڕ لە ئاسوودەییە."
+      }
+    ],
+    memories: [
+      {
+        id: "m1",
+        title: "یەکەم پیاسەی ئێوارە",
+        date: "بەهاری ٢٠٢٢",
+        caption: "ئەو ئێوارەیەی کات بە خێرایی تێپەڕی و نەماندەویست گفتوگۆکەمان کۆتایی بێت.",
+        image:
+          "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "m2",
+        title: "گەشتی نێو سروشت",
+        date: "هاوینی ٢٠٢٣",
+        caption: "هەوای پاک، چای گەرم و پێکەنینە بێکۆتاکانمان لەژێر سێبەری دارەکاندا.",
+        image:
+          "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "m3",
+        title: "یادی ساڵێکی پڕ خۆشەویستی",
+        date: "پایزی ٢٠٢٤",
+        caption: "ساتێکی تایبەت کە تێیدا سوپاسی هەموو ڕۆژە جوانەکانی پێکەوەبوونمان کرد.",
+        image:
+          "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80"
+      }
+    ],
+    wishes: [
+      {
+        id: "w1",
+        author: "هاوڕێکەت",
+        message: "جەژنی لەدایکبوونت پیرۆز بێت! هیوای تەمەنێکی درێژ و پڕ لە خۆشیت بۆ دەخوازم.",
+        date: "ئەمڕۆ"
+      },
+      {
+        id: "w2",
+        author: "خێزانەکەت",
+        message: "هەمیشە وەک ئەستێرە بدرەوشێیتەوە و هەموو ساڵێکت پڕ بێت لە بەختەوەری.",
+        date: "ئەمڕۆ"
+      }
+    ]
+  };
+
+  let state = loadState();
+  let isEnvelopeSealed = false;
+  let isCandleBlown = false;
+  let currentLightboxIndex = 0;
+
+  let audioCtx = null;
+  let isMusicPlaying = false;
+  let musicTimer = null;
+
+  function loadState() {
+    if (window.location.hash.startsWith("#data=")) {
+      try {
+        const encoded = window.location.hash.slice(6);
+        const decoded = decodeURIComponent(escape(atob(encoded)));
+        const parsed = JSON.parse(decoded);
+        return mergeWithDefaults(parsed);
+      } catch (e) {
+        console.warn("Invalid shared URL data", e);
+      }
+    }
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        return mergeWithDefaults(JSON.parse(saved));
+      }
+    } catch (e) {
+      console.warn("Could not read localStorage", e);
+    }
+
+    return structuredClone(DEFAULT_DATA);
+  }
+
+  function mergeWithDefaults(partial) {
+    return {
+      ...structuredClone(DEFAULT_DATA),
+      ...partial,
+      memories: Array.isArray(partial.memories)
+        ? partial.memories
+        : structuredClone(DEFAULT_DATA.memories),
+      wishes: Array.isArray(partial.wishes)
+        ? partial.wishes
+        : structuredClone(DEFAULT_DATA.wishes)
+    };
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.warn("Storage quota exceeded", e);
+    }
+  }
+
+  function calculateDaysTogether(startDateStr) {
+    const start = new Date(startDateStr);
+    if (Number.isNaN(start.getTime())) return 1000;
+    const now = new Date();
+    const diff = Math.max(0, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+    return diff || 1;
+  }
+
+  function escapeHTML(str) {
+    const div = document.createElement("div");
+    div.textContent = str ?? "";
+    return div.innerHTML;
+  }
+
+  function renderAll() {
+    document.getElementById("brand-wordmark").textContent = `بۆ ${state.belovedName}`;
+    document.getElementById("hero-kicker").textContent = `جەژنی لەدایکبوونت پیرۆز · ${state.birthdayLabel}`;
+    document.getElementById("hero-title").textContent = state.heroTitle;
+    document.getElementById("hero-subtitle").textContent = state.heroSubtitle;
+
+    document.getElementById("hero-image-frame").innerHTML = `
+      <img src="${escapeHTML(state.heroImage)}" alt="وێنەی ${escapeHTML(state.belovedName)}" />
+    `;
+
+    const days = calculateDaysTogether(state.startDate);
+    document.getElementById("stat-days").textContent = days.toLocaleString("en-US");
+    document.getElementById("stat-years").textContent = `${state.celebratedYears} ساڵ`;
+    document.getElementById("stat-memories").textContent = state.memories.length;
+    document.getElementById("stat-wishes").textContent = state.wishes.length;
+
+    document.getElementById("letter-heading").textContent = `نامەیەک بۆ ${state.belovedName}`;
+    document.getElementById("letter-meta-sender").textContent = `لەلایەن: ${state.senderName}`;
+    document.getElementById("letter-meta-date").textContent = `بەروار: ${state.birthdayLabel}`;
+    renderLetter();
+
+    renderMemories();
+
+    document.getElementById("cake-image-frame").innerHTML = `
+      <img src="${escapeHTML(state.cakeImage)}" alt="کێکی لەدایکبوون" />
+    `;
+    document.getElementById("candle-beloved-meta").textContent = `تایبەت بە: ${state.belovedName}`;
+    document.getElementById("candle-date-meta").textContent = state.birthdayLabel;
+    renderCandleState();
+
+    renderReasons();
+    document.getElementById("wishes-heading").textContent = `پیرۆزباییەکان بۆ ${state.belovedName}`;
+    renderWishes();
+
+    document.getElementById("footer-attribution").textContent =
+      `بە خۆشەویستییەوە دروستکراوە لەلایەن ${state.senderName} بۆ ${state.belovedName}`;
+  }
+
+  function renderLetter() {
+    const article = document.getElementById("letter-article");
+    const toggleBtn = document.getElementById("seal-toggle-btn");
+
+    toggleBtn.setAttribute("aria-pressed", String(isEnvelopeSealed));
+    toggleBtn.textContent = isEnvelopeSealed ? "کردنەوەی نامەکە" : "داخستنی زەرفەکە";
+
+    if (isEnvelopeSealed) {
+      article.innerHTML = `
+        <div class="letter-sealed-box">
+          <div class="wax-seal">♥</div>
+          <p class="letter-salutation">زەرفەکە بە مۆری خۆشەویستی داخراوە</p>
+          <p class="sidebar-note">بۆ خوێندنەوەی دووبارەی نامەکە، کلیک لە دوگمەی خوارەوە بکە.</p>
+          <button type="button" id="unseal-inline-btn" class="btn btn-primary btn-sm">
+            کردنەوەی زەرفەکە
+          </button>
+        </div>
+      `;
+      document.getElementById("unseal-inline-btn").addEventListener("click", () => {
+        isEnvelopeSealed = false;
+        renderLetter();
+      });
+      return;
+    }
+
+    const paragraphs = state.letterBody
+      .split(/\n\s*\n/)
+      .filter((p) => p.trim().length > 0)
+      .map((p) => `<p class="letter-paragraph">${escapeHTML(p.trim())}</p>`)
+      .join("");
+
+    article.innerHTML = `
+      <p class="letter-salutation">${escapeHTML(state.letterSalutation)}</p>
+      ${paragraphs}
+      <p class="letter-closing">${escapeHTML(state.letterClosing)}<br />${escapeHTML(state.senderName)}</p>
+    `;
+  }
+
+  function renderMemories() {
+    const grid = document.getElementById("memories-grid");
+    grid.innerHTML = state.memories
+      .map(
+        (mem, index) => `
+        <button type="button" class="memory-card" data-memory-index="${index}">
+          <div class="memory-thumb">
+            <img src="${escapeHTML(mem.image)}" alt="${escapeHTML(mem.title)}" loading="lazy" />
+          </div>
+          <div class="memory-body">
+            <span class="memory-date">${escapeHTML(mem.date)}</span>
+            <h3 class="memory-title">${escapeHTML(mem.title)}</h3>
+            <p class="memory-excerpt">${escapeHTML(mem.caption)}</p>
+          </div>
+        </button>
+      `
+      )
+      .join("");
+
+    grid.querySelectorAll(".memory-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const idx = Number(card.dataset.memoryIndex);
+        openLightbox(idx);
+      });
+    });
+  }
+
+  function renderCandleState() {
+    const flame = document.getElementById("candle-flame");
+    const glow = document.getElementById("candle-glow");
+    const smoke = document.getElementById("candle-smoke");
+    const statusArea = document.getElementById("candle-status-area");
+
+    flame.hidden = isCandleBlown;
+    glow.hidden = isCandleBlown;
+    smoke.hidden = !isCandleBlown;
+
+    if (!isCandleBlown) {
+      statusArea.innerHTML = `
+        <p class="candle-hint">کلیک لەسەر مۆمەکە بکە بۆ کوژاندنەوەی و بینینی بەڵێنی نهێنی</p>
+      `;
+    } else {
+      statusArea.innerHTML = `
+        <div class="secret-promise-box">
+          <p class="secret-promise-label">✨ بەڵێنی ئەمساڵی من بۆ تۆ:</p>
+          <p class="secret-promise-text">${escapeHTML(state.secretPromise)}</p>
+          <button type="button" id="relight-candle-btn" class="btn btn-outline btn-xs">
+            داگیرساندنەوەی مۆمەکە
+          </button>
+        </div>
+      `;
+      document.getElementById("relight-candle-btn").addEventListener("click", () => {
+        isCandleBlown = false;
+        renderCandleState();
+      });
+    }
+  }
+
+  function renderReasons() {
+    const container = document.getElementById("reasons-list");
+    container.innerHTML = state.reasons
+      .map(
+        (reason, i) => `
+        <div class="reason-item">
+          <span class="reason-number">0${i + 1}</span>
+          <div>
+            <h3 class="reason-title">${escapeHTML(reason.title)}</h3>
+            <p class="reason-text">${escapeHTML(reason.text)}</p>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  function renderWishes() {
+    const list = document.getElementById("wishes-list");
+    document.getElementById("stat-wishes").textContent = state.wishes.length;
+
+    list.innerHTML = state.wishes
+      .map(
+        (wish) => `
+        <article class="wish-card">
+          <div class="wish-card-header">
+            <span class="wish-author">${escapeHTML(wish.author)}</span>
+            <span class="wish-date">${escapeHTML(wish.date)}</span>
+          </div>
+          <p class="wish-message">${escapeHTML(wish.message)}</p>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  function openLightbox(index) {
+    currentLightboxIndex = (index + state.memories.length) % state.memories.length;
+    updateLightboxContent();
+    document.getElementById("lightbox-modal").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    document.getElementById("lightbox-modal").hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function updateLightboxContent() {
+    const mem = state.memories[currentLightboxIndex];
+    if (!mem) return;
+    document.getElementById("lightbox-meta").textContent =
+      `${mem.date} · (${currentLightboxIndex + 1} لە ${state.memories.length})`;
+    document.getElementById("lightbox-media").innerHTML =
+      `<img src="${escapeHTML(mem.image)}" alt="${escapeHTML(mem.title)}" />`;
+    document.getElementById("lightbox-title").textContent = mem.title;
+    document.getElementById("lightbox-caption").textContent = mem.caption;
+  }
+
+  function toggleBirthdayMusic() {
+    const btn = document.getElementById("music-toggle-btn");
+    const label = document.getElementById("music-toggle-label");
+
+    if (isMusicPlaying) {
+      isMusicPlaying = false;
+      clearTimeout(musicTimer);
+      btn.classList.remove("is-playing");
+      label.textContent = "لێدانی ئاوازی لەدایکبوون";
+      return;
+    }
+
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+
+    isMusicPlaying = true;
+    btn.classList.add("is-playing");
+    label.textContent = "وەستاندنی ئاواز";
+
+    const melody = [
+      [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [349.23, 1], [329.63, 2],
+      [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [392.00, 1], [349.23, 2],
+      [261.63, 0.75], [261.63, 0.25], [523.25, 1], [440.00, 1], [349.23, 1], [329.63, 1], [293.66, 2],
+      [466.16, 0.75], [466.16, 0.25], [440.00, 1], [349.23, 1], [392.00, 1], [349.23, 2.5]
+    ];
+
+    let step = 0;
+    const playNextNote = () => {
+      if (!isMusicPlaying) return;
+      const [freq, beats] = melody[step];
+      const durationSec = beats * 0.42;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + durationSec);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + durationSec);
+
+      step = (step + 1) % melody.length;
+      musicTimer = setTimeout(playNextNote, durationSec * 1000);
+    };
+
+    playNextNote();
+  }
+
+  function openDrawer() {
+    populateDrawerInputs();
+    document.getElementById("personalize-drawer").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDrawer() {
+    document.getElementById("personalize-drawer").hidden = true;
+    document.body.style.overflow = "";
+    document.getElementById("drawer-copy-notice").hidden = true;
+    document.getElementById("drawer-upload-error").hidden = true;
+  }
+
+  function populateDrawerInputs() {
+    document.getElementById("input-beloved-name").value = state.belovedName;
+    document.getElementById("input-sender-name").value = state.senderName;
+    document.getElementById("input-birthday-label").value = state.birthdayLabel;
+    document.getElementById("input-start-date").value = state.startDate;
+    document.getElementById("input-celebrated-years").value = state.celebratedYears;
+    document.getElementById("input-hero-title").value = state.heroTitle;
+    document.getElementById("input-hero-subtitle").value = state.heroSubtitle;
+
+    document.getElementById("reset-hero-photo-btn").hidden =
+      state.heroImage === DEFAULT_DATA.heroImage;
+
+    document.getElementById("input-letter-salutation").value = state.letterSalutation;
+    document.getElementById("input-letter-body").value = state.letterBody;
+    document.getElementById("input-letter-closing").value = state.letterClosing;
+    document.getElementById("input-secret-promise").value = state.secretPromise;
+
+    renderDrawerMemories();
+  }
+
+  function renderDrawerMemories() {
+    const container = document.getElementById("drawer-memories-list");
+    container.innerHTML = state.memories
+      .map(
+        (mem, idx) => `
+        <div class="drawer-memory-card" data-idx="${idx}">
+          <div class="drawer-memory-top">
+            <img src="${escapeHTML(mem.image)}" alt="" class="drawer-memory-preview" />
+            <label class="btn btn-outline btn-xs">
+              <span>گۆڕینی وێنە</span>
+              <input type="file" accept="image/*" class="sr-only drawer-mem-file" data-idx="${idx}" />
+            </label>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label class="form-label">ناونیشانی یادگاری</label>
+              <input type="text" class="form-input drawer-mem-title" data-idx="${idx}" value="${escapeHTML(mem.title)}" />
+            </div>
+            <div class="form-field">
+              <label class="form-label">بەروار</label>
+              <input type="text" class="form-input drawer-mem-date" data-idx="${idx}" value="${escapeHTML(mem.date)}" />
+            </div>
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label class="form-label">وەسفی یادگاری</label>
+            <textarea rows="2" class="form-textarea drawer-mem-caption" data-idx="${idx}">${escapeHTML(mem.caption)}</textarea>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    container.querySelectorAll(".drawer-mem-file").forEach((input) => {
+      input.addEventListener("change", (e) => {
+        const idx = Number(input.dataset.idx);
+        const file = e.target.files?.[0];
+        if (!file) return;
+        readImageAsDataUrl(file, (dataUrl) => {
+          state.memories[idx].image = dataUrl;
+          saveState();
+          renderAll();
+          renderDrawerMemories();
+        });
+      });
+    });
+  }
+
+  function readImageAsDataUrl(file, onSuccess) {
+    const errorEl = document.getElementById("drawer-upload-error");
+    errorEl.hidden = true;
+
+    if (file.size > 3.5 * 1024 * 1024) {
+      errorEl.textContent = "قەبارەی وێنەکە زۆر گەورەیە (تکایە وێنەی کەمتر لە ٣.٥ مێگابایت هەڵبژێرە).";
+      errorEl.hidden = false;
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      onSuccess(reader.result);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function applyDrawerChanges() {
+    state.belovedName = document.getElementById("input-beloved-name").value.trim() || DEFAULT_DATA.belovedName;
+    state.senderName = document.getElementById("input-sender-name").value.trim() || DEFAULT_DATA.senderName;
+    state.birthdayLabel = document.getElementById("input-birthday-label").value.trim() || DEFAULT_DATA.birthdayLabel;
+    state.startDate = document.getElementById("input-start-date").value || DEFAULT_DATA.startDate;
+    state.celebratedYears = Math.max(1, Number(document.getElementById("input-celebrated-years").value) || 1);
+    state.heroTitle = document.getElementById("input-hero-title").value.trim() || DEFAULT_DATA.heroTitle;
+    state.heroSubtitle = document.getElementById("input-hero-subtitle").value.trim() || DEFAULT_DATA.heroSubtitle;
+
+    state.letterSalutation = document.getElementById("input-letter-salutation").value.trim() || DEFAULT_DATA.letterSalutation;
+    state.letterBody = document.getElementById("input-letter-body").value.trim() || DEFAULT_DATA.letterBody;
+    state.letterClosing = document.getElementById("input-letter-closing").value.trim() || DEFAULT_DATA.letterClosing;
+    state.secretPromise = document.getElementById("input-secret-promise").value.trim() || DEFAULT_DATA.secretPromise;
+
+    document.querySelectorAll(".drawer-mem-title").forEach((el) => {
+      const idx = Number(el.dataset.idx);
+      state.memories[idx].title = el.value.trim() || state.memories[idx].title;
+    });
+    document.querySelectorAll(".drawer-mem-date").forEach((el) => {
+      const idx = Number(el.dataset.idx);
+      state.memories[idx].date = el.value.trim() || state.memories[idx].date;
+    });
+    document.querySelectorAll(".drawer-mem-caption").forEach((el) => {
+      const idx = Number(el.dataset.idx);
+      state.memories[idx].caption = el.value.trim() || state.memories[idx].caption;
+    });
+
+    saveState();
+    renderAll();
+  }
+
+  function bindEvents() {
+    document.getElementById("music-toggle-btn").addEventListener("click", toggleBirthdayMusic);
+
+    document.getElementById("seal-toggle-btn").addEventListener("click", () => {
+      isEnvelopeSealed = !isEnvelopeSealed;
+      renderLetter();
+    });
+
+    document.getElementById("candle-svg-btn").addEventListener("click", () => {
+      isCandleBlown = true;
+      renderCandleState();
+    });
+
+    document.getElementById("wish-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const authorInput = document.getElementById("wish-author");
+      const msgInput = document.getElementById("wish-message");
+      const errorEl = document.getElementById("wish-error");
+
+      const author = authorInput.value.trim();
+      const message = msgInput.value.trim();
+
+      if (!author || !message) {
+        errorEl.textContent = "تکایە ناو و پەیامی پیرۆزباییەکەت بنووسە.";
+        errorEl.hidden = false;
+        return;
+      }
+
+      errorEl.hidden = true;
+      state.wishes.unshift({
+        id: `w_${Date.now()}`,
+        author,
+        message,
+        date: "ئێستا"
+      });
+
+      saveState();
+      renderWishes();
+      authorInput.value = "";
+      msgInput.value = "";
+    });
+
+    document.getElementById("lightbox-close-btn").addEventListener("click", closeLightbox);
+    document.getElementById("lightbox-modal").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox-modal") closeLightbox();
+    });
+    document.getElementById("lightbox-prev-btn").addEventListener("click", () => {
+      openLightbox(currentLightboxIndex - 1);
+    });
+    document.getElementById("lightbox-next-btn").addEventListener("click", () => {
+      openLightbox(currentLightboxIndex + 1);
+    });
+
+    document.getElementById("open-personalize-btn").addEventListener("click", openDrawer);
+    document.getElementById("footer-personalize-btn").addEventListener("click", openDrawer);
+    document.getElementById("drawer-close-btn").addEventListener("click", closeDrawer);
+    document.getElementById("personalize-drawer").addEventListener("click", (e) => {
+      if (e.target.id === "personalize-drawer") closeDrawer();
+    });
+
+    document.querySelectorAll(".drawer-tab").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        const target = tabBtn.dataset.tab;
+        document.querySelectorAll(".drawer-tab").forEach((b) => {
+          const active = b.dataset.tab === target;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.hidden = panel.id !== `tab-panel-${target}`;
+        });
+      });
+    });
+
+    document.getElementById("input-hero-photo").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      readImageAsDataUrl(file, (dataUrl) => {
+        state.heroImage = dataUrl;
+        document.getElementById("reset-hero-photo-btn").hidden = false;
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.getElementById("reset-hero-photo-btn").addEventListener("click", () => {
+      state.heroImage = DEFAULT_DATA.heroImage;
+      document.getElementById("reset-hero-photo-btn").hidden = true;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("drawer-save-close-btn").addEventListener("click", () => {
+      applyDrawerChanges();
+      closeDrawer();
+    });
+
+    document.getElementById("drawer-reset-btn").addEventListener("click", () => {
+      state = structuredClone(DEFAULT_DATA);
+      localStorage.removeItem(STORAGE_KEY);
+      history.replaceState(null, "", window.location.pathname);
+      populateDrawerInputs();
+      renderAll();
+    });
+
+    document.getElementById("drawer-copy-link-btn").addEventListener("click", async () => {
+      applyDrawerChanges();
+      const shareablePayload = {
+        ...state,
+        heroImage: state.heroImage.startsWith("data:") ? DEFAULT_DATA.heroImage : state.heroImage,
+        memories: state.memories.map((m, i) => ({
+          ...m,
+          image: m.image.startsWith("data:") ? DEFAULT_DATA.memories[i]?.image : m.image
+        }))
+      };
+
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(shareablePayload))));
+      const shareUrl = `${window.location.origin}${window.location.pathname}#data=${encoded}`;
+
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        const notice = document.getElementById("drawer-copy-notice");
+        notice.textContent = "لینکی تایبەت بە گۆڕانکارییەکانت کۆپی کرا!";
+        notice.hidden = false;
+      } catch {
+        window.location.hash = `data=${encoded}`;
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!document.getElementById("lightbox-modal").hidden) closeLightbox();
+        if (!document.getElementById("personalize-drawer").hidden) closeDrawer();
+      }
+    });
+  }
+
+  renderAll();
+  bindEvents();
+})();
+
+</script>
+</body>
+</html>
