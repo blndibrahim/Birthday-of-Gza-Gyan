@@ -764,8 +764,7 @@ textarea {
   gap: 1.25rem;
 }
 
-.footer-link,
-.footer-action {
+.footer-link {
   color: var(--accent);
   text-decoration: none;
   background: none;
@@ -863,165 +862,6 @@ textarea {
   gap: 0.5rem;
 }
 
-/* Personalize Slide-Over Drawer */
-.drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  background-color: rgba(24, 18, 20, 0.55);
-  display: flex;
-  justify-content: flex-end;
-}
-
-.drawer-panel {
-  width: 100%;
-  max-width: 520px;
-  height: 100%;
-  background-color: var(--bg-page);
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-lg);
-}
-
-.drawer-header {
-  padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  background-color: var(--bg-card);
-}
-
-.drawer-title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.3rem;
-}
-
-.drawer-subtitle {
-  margin: 0.2rem 0 0;
-  font-size: 0.85rem;
-  color: var(--ink-muted);
-}
-
-.drawer-tabs-wrap {
-  background-color: var(--bg-surface);
-  border-bottom: 1px solid var(--border);
-  padding-inline: 1.5rem;
-}
-
-.drawer-tabs {
-  display: flex;
-  gap: 1.25rem;
-}
-
-.drawer-tab {
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 0.8rem 0.2rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  cursor: pointer;
-}
-
-.drawer-tab.is-active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
-
-.drawer-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 1.5rem;
-}
-
-.form-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.85rem;
-}
-
-.form-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-}
-
-.drawer-upload-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.85rem;
-  background-color: var(--bg-surface);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-}
-
-.drawer-upload-actions {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.drawer-divider-group {
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-}
-
-.drawer-memories-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.drawer-memory-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1rem;
-}
-
-.drawer-memory-top {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-bottom: 0.85rem;
-}
-
-.drawer-memory-preview {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-sm);
-  object-fit: cover;
-}
-
-.drawer-footer {
-  padding: 1rem 1.5rem;
-  background-color: var(--bg-card);
-  border-top: 1px solid var(--border);
-}
-
-.drawer-copy-notice {
-  margin: 0 0 0.65rem;
-  font-size: 0.82rem;
-  color: #15803d;
-  font-weight: 600;
-}
-
-.drawer-footer-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.drawer-footer-right {
-  display: flex;
-  gap: 0.5rem;
-}
-
 /* Responsive */
 @media (max-width: 900px) {
   .main-nav {
@@ -1064,8 +904,7 @@ textarea {
     padding: 1.75rem 1.25rem;
   }
 }
-
-</style>
+  </style>
 </head>
 <body>
   <div class="page-shell">
@@ -1082,12 +921,6 @@ textarea {
           <a href="#memories" class="nav-link">یادگارییەکان</a>
           <a href="#wishes" class="nav-link">ئاواتەکان</a>
         </nav>
-
-        <div class="header-action">
-          <button type="button" id="open-personalize-btn" class="btn btn-primary btn-sm">
-            دەستکاریکردن
-          </button>
-        </div>
       </div>
     </header>
 
@@ -1357,9 +1190,6 @@ textarea {
         <div id="footer-attribution" class="footer-attribution"></div>
         <div class="footer-links">
           <a href="#top" class="footer-link">گەڕانەوە بۆ سەرەوە</a>
-          <button type="button" id="footer-personalize-btn" class="footer-action">
-            دەستکاریکردنی پەڕە
-          </button>
         </div>
       </div>
     </footer>
@@ -1423,169 +1253,14 @@ textarea {
     </div>
   </div>
 
-  <!-- Personalize Slide-Over Drawer -->
-  <div
-    id="personalize-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-label="دەستکاریکردنی پیرۆزبایی"
-    class="drawer-backdrop"
-    hidden
-  >
-    <div id="drawer-panel" class="drawer-panel">
-      <div class="drawer-header">
-        <div>
-          <h2 class="drawer-title">دەستکاریکردنی زانیارییەکان</h2>
-          <p class="drawer-subtitle">
-            ناو، نامە، وێنە و بەروارەکان بە دڵی خۆت بگۆڕە
-          </p>
-        </div>
-        <button
-          type="button"
-          id="drawer-close-btn"
-          aria-label="داخستنی پەنجەرەی دەستکاری"
-          class="icon-btn"
-        >
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="drawer-tabs-wrap">
-        <div class="drawer-tabs" role="tablist">
-          <button type="button" role="tab" data-tab="general" aria-selected="true" class="drawer-tab is-active">
-            زانیاری گشتی
-          </button>
-          <button type="button" role="tab" data-tab="letter" aria-selected="false" class="drawer-tab">
-            نامە و بەڵێن
-          </button>
-          <button type="button" role="tab" data-tab="memories" aria-selected="false" class="drawer-tab">
-            وێنە و یادگاری
-          </button>
-        </div>
-      </div>
-
-      <div class="drawer-body">
-        <p id="drawer-upload-error" role="alert" class="drawer-error" hidden></p>
-
-        <!-- Tab: General -->
-        <div id="tab-panel-general" class="tab-panel">
-          <div class="form-grid-2">
-            <div class="form-field">
-              <label for="input-beloved-name" class="form-label">ناوی خۆشەویستەکەت</label>
-              <input id="input-beloved-name" type="text" class="form-input" />
-            </div>
-            <div class="form-field">
-              <label for="input-sender-name" class="form-label">ناوی تۆ (نێردەر)</label>
-              <input id="input-sender-name" type="text" class="form-input" />
-            </div>
-          </div>
-
-          <div class="form-grid-3">
-            <div class="form-field">
-              <label for="input-birthday-label" class="form-label">ڕۆژی لەدایکبوون</label>
-              <input id="input-birthday-label" type="text" class="form-input" />
-            </div>
-            <div class="form-field">
-              <label for="input-start-date" class="form-label">سەرەتای پێکەوەبوون</label>
-              <input id="input-start-date" type="date" class="form-input" />
-            </div>
-            <div class="form-field">
-              <label for="input-celebrated-years" class="form-label">ژمارەی ساڵەکان</label>
-              <input id="input-celebrated-years" type="number" min="1" max="99" class="form-input" />
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label for="input-hero-title" class="form-label">سەردێڕی سەرەکی</label>
-            <input id="input-hero-title" type="text" class="form-input" />
-          </div>
-
-          <div class="form-field">
-            <label for="input-hero-subtitle" class="form-label">پێشەکی سەرەکی</label>
-            <textarea id="input-hero-subtitle" rows="3" class="form-textarea"></textarea>
-          </div>
-
-          <div class="drawer-upload-row">
-            <span class="form-label">وێنەی سەرەکی پەڕە</span>
-            <div class="drawer-upload-actions">
-              <label class="btn btn-outline btn-xs file-label">
-                <span>گۆڕینی وێنە</span>
-                <input id="input-hero-photo" type="file" accept="image/*" class="sr-only" />
-              </label>
-              <button type="button" id="reset-hero-photo-btn" class="btn btn-outline btn-xs" hidden>
-                وێنەی بنەڕەتی
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab: Letter -->
-        <div id="tab-panel-letter" class="tab-panel" hidden>
-          <div class="form-field">
-            <label for="input-letter-salutation" class="form-label">سەرەتای نامە</label>
-            <input id="input-letter-salutation" type="text" class="form-input" />
-          </div>
-
-          <div class="form-field">
-            <label for="input-letter-body" class="form-label">
-              دەقی نامەکەت (بۆ پەرەگرافی نوێ، هێڵێکی بەتاڵ جێبهێڵە)
-            </label>
-            <textarea id="input-letter-body" rows="8" class="form-textarea"></textarea>
-          </div>
-
-          <div class="form-field">
-            <label for="input-letter-closing" class="form-label">کۆتایی نامە</label>
-            <input id="input-letter-closing" type="text" class="form-input" />
-          </div>
-
-          <div class="drawer-divider-group">
-            <label for="input-secret-promise" class="form-label">
-              پەیامی نهێنی دوای کوژاندنەوەی مۆمەکە
-            </label>
-            <textarea id="input-secret-promise" rows="3" class="form-textarea"></textarea>
-          </div>
-        </div>
-
-        <!-- Tab: Memories -->
-        <div id="tab-panel-memories" class="tab-panel" hidden>
-          <div id="drawer-memories-list" class="drawer-memories-list"></div>
-        </div>
-      </div>
-
-      <div class="drawer-footer">
-        <p id="drawer-copy-notice" class="drawer-copy-notice" hidden></p>
-
-        <div class="drawer-footer-actions">
-          <button type="button" id="drawer-reset-btn" class="btn btn-outline btn-xs">
-            گەڕاندنەوە بۆ سەرەتا
-          </button>
-
-          <div class="drawer-footer-right">
-            <button type="button" id="drawer-copy-link-btn" class="btn btn-outline btn-xs">
-              کۆپیکردنی لینک
-            </button>
-            <button type="button" id="drawer-save-close-btn" class="btn btn-primary btn-xs">
-              پاشەکەوت و داخستن
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
 (() => {
-  const STORAGE_KEY = "kurdish_birthday_tribute_v1";
-
   const DEFAULT_DATA = {
-    belovedName: "نازەنین",
-    senderName: "هاوڕێ و خۆشەویستت",
-    birthdayLabel: "١٥ی تشرینی دووەم",
-    startDate: "2022-05-14",
-    celebratedYears: 4,
+    belovedName: "گزە",
+    senderName: "بن بن",
+    birthdayLabel: "١٨ی تشرینی دووەم",
+    startDate: "2025-03-5",
+    celebratedYears: 1,
     heroTitle: "جەژنی لەدایکبوونت پیرۆز بێت، جوانترین بەشی ژیانم",
     heroSubtitle:
       "ئەم پەڕەیە دیارییەکی بچووکە بۆ یادی ئەو ڕۆژەی جیهان بە هاتنی تۆ ڕووناکتر بوو. سوپاس بۆ هەموو ساتە خۆشەکانمان.",
@@ -1620,27 +1295,27 @@ textarea {
     memories: [
       {
         id: "m1",
-        title: "یەکەم پیاسەی ئێوارە",
-        date: "بەهاری ٢٠٢٢",
-        caption: "ئەو ئێوارەیەی کات بە خێرایی تێپەڕی و نەماندەویست گفتوگۆکەمان کۆتایی بێت.",
+        title: "یادگاری یەکەم",
+        date: "٢٠٢٥",
+        caption: "یەکێک لە جوانترین ساتەکانمان پێکەوە.",
         image:
-          "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80"
+          "C:\\Users\\hedi\\Desktop\\New folder (3)\\photo_2026-11-28_01-56-04.jpg"
       },
       {
         id: "m2",
-        title: "گەشتی نێو سروشت",
-        date: "هاوینی ٢٠٢٣",
-        caption: "هەوای پاک، چای گەرم و پێکەنینە بێکۆتاکانمان لەژێر سێبەری دارەکاندا.",
+        title: "یادگاری دووەم",
+        date: "٢٠٢٥",
+        caption: "پێکەنین و خۆشییەکی بێکۆتا لەگەڵ تۆ.",
         image:
-          "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=80"
+          "C:\\Users\\hedi\\Desktop\\New folder (3)\\photo_2026-11-28_01-56-16.jpg"
       },
       {
         id: "m3",
-        title: "یادی ساڵێکی پڕ خۆشەویستی",
-        date: "پایزی ٢٠٢٤",
-        caption: "ساتێکی تایبەت کە تێیدا سوپاسی هەموو ڕۆژە جوانەکانی پێکەوەبوونمان کرد.",
+        title: "یادگاری سێیەم",
+        date: "٢٠٢٥",
+        caption: "ساتێکی پڕ لە خۆشەویستی کە هەرگیز لەبیر ناچێت.",
         image:
-          "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80"
+          "C:\\Users\\hedi\\Desktop\\New folder (3)\\photo_2026-11-28_01-56-49.jpg"
       }
     ],
     wishes: [
@@ -1659,7 +1334,17 @@ textarea {
     ]
   };
 
-  let state = loadState();
+  try {
+    localStorage.removeItem("kurdish_birthday_tribute_v1");
+  } catch (e) {}
+
+  if (window.location.hash && window.location.hash.includes("data=")) {
+    try {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (e) {}
+  }
+
+  const state = structuredClone(DEFAULT_DATA);
   let isEnvelopeSealed = false;
   let isCandleBlown = false;
   let currentLightboxIndex = 0;
@@ -1667,51 +1352,6 @@ textarea {
   let audioCtx = null;
   let isMusicPlaying = false;
   let musicTimer = null;
-
-  function loadState() {
-    if (window.location.hash.startsWith("#data=")) {
-      try {
-        const encoded = window.location.hash.slice(6);
-        const decoded = decodeURIComponent(escape(atob(encoded)));
-        const parsed = JSON.parse(decoded);
-        return mergeWithDefaults(parsed);
-      } catch (e) {
-        console.warn("Invalid shared URL data", e);
-      }
-    }
-
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        return mergeWithDefaults(JSON.parse(saved));
-      }
-    } catch (e) {
-      console.warn("Could not read localStorage", e);
-    }
-
-    return structuredClone(DEFAULT_DATA);
-  }
-
-  function mergeWithDefaults(partial) {
-    return {
-      ...structuredClone(DEFAULT_DATA),
-      ...partial,
-      memories: Array.isArray(partial.memories)
-        ? partial.memories
-        : structuredClone(DEFAULT_DATA.memories),
-      wishes: Array.isArray(partial.wishes)
-        ? partial.wishes
-        : structuredClone(DEFAULT_DATA.wishes)
-    };
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
-      console.warn("Storage quota exceeded", e);
-    }
-  }
 
   function calculateDaysTogether(startDateStr) {
     const start = new Date(startDateStr);
@@ -1740,8 +1380,8 @@ textarea {
     const days = calculateDaysTogether(state.startDate);
     document.getElementById("stat-days").textContent = days.toLocaleString("en-US");
     document.getElementById("stat-years").textContent = `${state.celebratedYears} ساڵ`;
-    document.getElementById("stat-memories").textContent = state.memories.length;
-    document.getElementById("stat-wishes").textContent = state.wishes.length;
+    document.getElementById("stat-memories").textContent = String(state.memories.length);
+    document.getElementById("stat-wishes").textContent = String(state.wishes.length);
 
     document.getElementById("letter-heading").textContent = `نامەیەک بۆ ${state.belovedName}`;
     document.getElementById("letter-meta-sender").textContent = `لەلایەن: ${state.senderName}`;
@@ -1810,12 +1450,12 @@ textarea {
         (mem, index) => `
         <button type="button" class="memory-card" data-memory-index="${index}">
           <div class="memory-thumb">
-            <img src="${escapeHTML(mem.image)}" alt="${escapeHTML(mem.title)}" loading="lazy" />
+            <img src="${escapeHTML(mem.image)}" alt="${escapeHTML(mem.title || "یادگاری")}" loading="lazy" />
           </div>
           <div class="memory-body">
-            <span class="memory-date">${escapeHTML(mem.date)}</span>
-            <h3 class="memory-title">${escapeHTML(mem.title)}</h3>
-            <p class="memory-excerpt">${escapeHTML(mem.caption)}</p>
+            ${mem.date ? `<span class="memory-date">${escapeHTML(mem.date)}</span>` : ""}
+            ${mem.title ? `<h3 class="memory-title">${escapeHTML(mem.title)}</h3>` : ""}
+            ${mem.caption ? `<p class="memory-excerpt">${escapeHTML(mem.caption)}</p>` : ""}
           </div>
         </button>
       `
@@ -1880,7 +1520,7 @@ textarea {
 
   function renderWishes() {
     const list = document.getElementById("wishes-list");
-    document.getElementById("stat-wishes").textContent = state.wishes.length;
+    document.getElementById("stat-wishes").textContent = String(state.wishes.length);
 
     list.innerHTML = state.wishes
       .map(
@@ -1898,6 +1538,7 @@ textarea {
   }
 
   function openLightbox(index) {
+    if (!state.memories.length) return;
     currentLightboxIndex = (index + state.memories.length) % state.memories.length;
     updateLightboxContent();
     document.getElementById("lightbox-modal").hidden = false;
@@ -1913,11 +1554,11 @@ textarea {
     const mem = state.memories[currentLightboxIndex];
     if (!mem) return;
     document.getElementById("lightbox-meta").textContent =
-      `${mem.date} · (${currentLightboxIndex + 1} لە ${state.memories.length})`;
+      `${mem.date || ""} · (${currentLightboxIndex + 1} لە ${state.memories.length})`;
     document.getElementById("lightbox-media").innerHTML =
-      `<img src="${escapeHTML(mem.image)}" alt="${escapeHTML(mem.title)}" />`;
-    document.getElementById("lightbox-title").textContent = mem.title;
-    document.getElementById("lightbox-caption").textContent = mem.caption;
+      `<img src="${escapeHTML(mem.image)}" alt="${escapeHTML(mem.title || "یادگاری")}" />`;
+    document.getElementById("lightbox-title").textContent = mem.title || "";
+    document.getElementById("lightbox-caption").textContent = mem.caption || "";
   }
 
   function toggleBirthdayMusic() {
@@ -1978,134 +1619,6 @@ textarea {
     playNextNote();
   }
 
-  function openDrawer() {
-    populateDrawerInputs();
-    document.getElementById("personalize-drawer").hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeDrawer() {
-    document.getElementById("personalize-drawer").hidden = true;
-    document.body.style.overflow = "";
-    document.getElementById("drawer-copy-notice").hidden = true;
-    document.getElementById("drawer-upload-error").hidden = true;
-  }
-
-  function populateDrawerInputs() {
-    document.getElementById("input-beloved-name").value = state.belovedName;
-    document.getElementById("input-sender-name").value = state.senderName;
-    document.getElementById("input-birthday-label").value = state.birthdayLabel;
-    document.getElementById("input-start-date").value = state.startDate;
-    document.getElementById("input-celebrated-years").value = state.celebratedYears;
-    document.getElementById("input-hero-title").value = state.heroTitle;
-    document.getElementById("input-hero-subtitle").value = state.heroSubtitle;
-
-    document.getElementById("reset-hero-photo-btn").hidden =
-      state.heroImage === DEFAULT_DATA.heroImage;
-
-    document.getElementById("input-letter-salutation").value = state.letterSalutation;
-    document.getElementById("input-letter-body").value = state.letterBody;
-    document.getElementById("input-letter-closing").value = state.letterClosing;
-    document.getElementById("input-secret-promise").value = state.secretPromise;
-
-    renderDrawerMemories();
-  }
-
-  function renderDrawerMemories() {
-    const container = document.getElementById("drawer-memories-list");
-    container.innerHTML = state.memories
-      .map(
-        (mem, idx) => `
-        <div class="drawer-memory-card" data-idx="${idx}">
-          <div class="drawer-memory-top">
-            <img src="${escapeHTML(mem.image)}" alt="" class="drawer-memory-preview" />
-            <label class="btn btn-outline btn-xs">
-              <span>گۆڕینی وێنە</span>
-              <input type="file" accept="image/*" class="sr-only drawer-mem-file" data-idx="${idx}" />
-            </label>
-          </div>
-          <div class="form-grid-2">
-            <div class="form-field">
-              <label class="form-label">ناونیشانی یادگاری</label>
-              <input type="text" class="form-input drawer-mem-title" data-idx="${idx}" value="${escapeHTML(mem.title)}" />
-            </div>
-            <div class="form-field">
-              <label class="form-label">بەروار</label>
-              <input type="text" class="form-input drawer-mem-date" data-idx="${idx}" value="${escapeHTML(mem.date)}" />
-            </div>
-          </div>
-          <div class="form-field" style="margin-bottom:0;">
-            <label class="form-label">وەسفی یادگاری</label>
-            <textarea rows="2" class="form-textarea drawer-mem-caption" data-idx="${idx}">${escapeHTML(mem.caption)}</textarea>
-          </div>
-        </div>
-      `
-      )
-      .join("");
-
-    container.querySelectorAll(".drawer-mem-file").forEach((input) => {
-      input.addEventListener("change", (e) => {
-        const idx = Number(input.dataset.idx);
-        const file = e.target.files?.[0];
-        if (!file) return;
-        readImageAsDataUrl(file, (dataUrl) => {
-          state.memories[idx].image = dataUrl;
-          saveState();
-          renderAll();
-          renderDrawerMemories();
-        });
-      });
-    });
-  }
-
-  function readImageAsDataUrl(file, onSuccess) {
-    const errorEl = document.getElementById("drawer-upload-error");
-    errorEl.hidden = true;
-
-    if (file.size > 3.5 * 1024 * 1024) {
-      errorEl.textContent = "قەبارەی وێنەکە زۆر گەورەیە (تکایە وێنەی کەمتر لە ٣.٥ مێگابایت هەڵبژێرە).";
-      errorEl.hidden = false;
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      onSuccess(reader.result);
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function applyDrawerChanges() {
-    state.belovedName = document.getElementById("input-beloved-name").value.trim() || DEFAULT_DATA.belovedName;
-    state.senderName = document.getElementById("input-sender-name").value.trim() || DEFAULT_DATA.senderName;
-    state.birthdayLabel = document.getElementById("input-birthday-label").value.trim() || DEFAULT_DATA.birthdayLabel;
-    state.startDate = document.getElementById("input-start-date").value || DEFAULT_DATA.startDate;
-    state.celebratedYears = Math.max(1, Number(document.getElementById("input-celebrated-years").value) || 1);
-    state.heroTitle = document.getElementById("input-hero-title").value.trim() || DEFAULT_DATA.heroTitle;
-    state.heroSubtitle = document.getElementById("input-hero-subtitle").value.trim() || DEFAULT_DATA.heroSubtitle;
-
-    state.letterSalutation = document.getElementById("input-letter-salutation").value.trim() || DEFAULT_DATA.letterSalutation;
-    state.letterBody = document.getElementById("input-letter-body").value.trim() || DEFAULT_DATA.letterBody;
-    state.letterClosing = document.getElementById("input-letter-closing").value.trim() || DEFAULT_DATA.letterClosing;
-    state.secretPromise = document.getElementById("input-secret-promise").value.trim() || DEFAULT_DATA.secretPromise;
-
-    document.querySelectorAll(".drawer-mem-title").forEach((el) => {
-      const idx = Number(el.dataset.idx);
-      state.memories[idx].title = el.value.trim() || state.memories[idx].title;
-    });
-    document.querySelectorAll(".drawer-mem-date").forEach((el) => {
-      const idx = Number(el.dataset.idx);
-      state.memories[idx].date = el.value.trim() || state.memories[idx].date;
-    });
-    document.querySelectorAll(".drawer-mem-caption").forEach((el) => {
-      const idx = Number(el.dataset.idx);
-      state.memories[idx].caption = el.value.trim() || state.memories[idx].caption;
-    });
-
-    saveState();
-    renderAll();
-  }
-
   function bindEvents() {
     document.getElementById("music-toggle-btn").addEventListener("click", toggleBirthdayMusic);
 
@@ -2142,7 +1655,6 @@ textarea {
         date: "ئێستا"
       });
 
-      saveState();
       renderWishes();
       authorInput.value = "";
       msgInput.value = "";
@@ -2159,86 +1671,9 @@ textarea {
       openLightbox(currentLightboxIndex + 1);
     });
 
-    document.getElementById("open-personalize-btn").addEventListener("click", openDrawer);
-    document.getElementById("footer-personalize-btn").addEventListener("click", openDrawer);
-    document.getElementById("drawer-close-btn").addEventListener("click", closeDrawer);
-    document.getElementById("personalize-drawer").addEventListener("click", (e) => {
-      if (e.target.id === "personalize-drawer") closeDrawer();
-    });
-
-    document.querySelectorAll(".drawer-tab").forEach((tabBtn) => {
-      tabBtn.addEventListener("click", () => {
-        const target = tabBtn.dataset.tab;
-        document.querySelectorAll(".drawer-tab").forEach((b) => {
-          const active = b.dataset.tab === target;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-        document.querySelectorAll(".tab-panel").forEach((panel) => {
-          panel.hidden = panel.id !== `tab-panel-${target}`;
-        });
-      });
-    });
-
-    document.getElementById("input-hero-photo").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      readImageAsDataUrl(file, (dataUrl) => {
-        state.heroImage = dataUrl;
-        document.getElementById("reset-hero-photo-btn").hidden = false;
-        saveState();
-        renderAll();
-      });
-    });
-
-    document.getElementById("reset-hero-photo-btn").addEventListener("click", () => {
-      state.heroImage = DEFAULT_DATA.heroImage;
-      document.getElementById("reset-hero-photo-btn").hidden = true;
-      saveState();
-      renderAll();
-    });
-
-    document.getElementById("drawer-save-close-btn").addEventListener("click", () => {
-      applyDrawerChanges();
-      closeDrawer();
-    });
-
-    document.getElementById("drawer-reset-btn").addEventListener("click", () => {
-      state = structuredClone(DEFAULT_DATA);
-      localStorage.removeItem(STORAGE_KEY);
-      history.replaceState(null, "", window.location.pathname);
-      populateDrawerInputs();
-      renderAll();
-    });
-
-    document.getElementById("drawer-copy-link-btn").addEventListener("click", async () => {
-      applyDrawerChanges();
-      const shareablePayload = {
-        ...state,
-        heroImage: state.heroImage.startsWith("data:") ? DEFAULT_DATA.heroImage : state.heroImage,
-        memories: state.memories.map((m, i) => ({
-          ...m,
-          image: m.image.startsWith("data:") ? DEFAULT_DATA.memories[i]?.image : m.image
-        }))
-      };
-
-      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(shareablePayload))));
-      const shareUrl = `${window.location.origin}${window.location.pathname}#data=${encoded}`;
-
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        const notice = document.getElementById("drawer-copy-notice");
-        notice.textContent = "لینکی تایبەت بە گۆڕانکارییەکانت کۆپی کرا!";
-        notice.hidden = false;
-      } catch {
-        window.location.hash = `data=${encoded}`;
-      }
-    });
-
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!document.getElementById("lightbox-modal").hidden) closeLightbox();
-        if (!document.getElementById("personalize-drawer").hidden) closeDrawer();
       }
     });
   }
@@ -2246,7 +1681,6 @@ textarea {
   renderAll();
   bindEvents();
 })();
-
-</script>
+  </script>
 </body>
 </html>
