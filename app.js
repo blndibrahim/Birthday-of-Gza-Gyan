@@ -1,12 +1,10 @@
 (() => {
-  const STORAGE_KEY = "kurdish_birthday_tribute_v1";
-
   const DEFAULT_DATA = {
-    belovedName: "نازەنین",
-    senderName: "هاوڕێ و خۆشەویستت",
-    birthdayLabel: "١٥ی تشرینی دووەم",
-    startDate: "2022-05-14",
-    celebratedYears: 4,
+    belovedName: "گزە",
+    senderName: "بن بن",
+    birthdayLabel: "١٨ی تشرینی دووەم",
+    startDate: "2025-03-5",
+    celebratedYears: 1,
     heroTitle: "جەژنی لەدایکبوونت پیرۆز بێت، جوانترین بەشی ژیانم",
     heroSubtitle:
       "ئەم پەڕەیە دیارییەکی بچووکە بۆ یادی ئەو ڕۆژەی جیهان بە هاتنی تۆ ڕووناکتر بوو. سوپاس بۆ هەموو ساتە خۆشەکانمان.",
@@ -41,27 +39,27 @@
     memories: [
       {
         id: "m1",
-        title: "یەکەم پیاسەی ئێوارە",
-        date: "بەهاری ٢٠٢٢",
-        caption: "ئەو ئێوارەیەی کات بە خێرایی تێپەڕی و نەماندەویست گفتوگۆکەمان کۆتایی بێت.",
+        title: "یادگاری یەکەم",
+        date: "٢٠٢٥",
+        caption: "یەکێک لە جوانترین ساتەکانمان پێکەوە.",
         image:
-          "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80"
+          "C:\\Users\\hedi\\Desktop\\New folder (3)\\photo_2026-11-28_01-56-04.jpg"
       },
       {
         id: "m2",
-        title: "گەشتی نێو سروشت",
-        date: "هاوینی ٢٠٢٣",
-        caption: "هەوای پاک، چای گەرم و پێکەنینە بێکۆتاکانمان لەژێر سێبەری دارەکاندا.",
+        title: "یادگاری دووەم",
+        date: "٢٠٢٥",
+        caption: "پێکەنین و خۆشییەکی بێکۆتا لەگەڵ تۆ.",
         image:
-          "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=80"
+          "C:\\Users\\hedi\\Desktop\\New folder (3)\\photo_2026-11-28_01-56-16.jpg"
       },
       {
         id: "m3",
-        title: "یادی ساڵێکی پڕ خۆشەویستی",
-        date: "پایزی ٢٠٢٤",
-        caption: "ساتێکی تایبەت کە تێیدا سوپاسی هەموو ڕۆژە جوانەکانی پێکەوەبوونمان کرد.",
+        title: "یادگاری سێیەم",
+        date: "٢٠٢٥",
+        caption: "ساتێکی پڕ لە خۆشەویستی کە هەرگیز لەبیر ناچێت.",
         image:
-          "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80"
+          "C:\\Users\\hedi\\Desktop\\New folder (3)\\photo_2026-11-28_01-56-49.jpg"
       }
     ],
     wishes: [
@@ -80,7 +78,24 @@
     ]
   };
 
-  let state = loadState();
+  // Clear old saved data & URL hash overrides so DEFAULT_DATA always wins
+  try {
+    localStorage.removeItem("kurdish_birthday_tribute_v1");
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const key = localStorage.key(i);
+      if (key && key.includes("birthday")) {
+        localStorage.removeItem(key);
+      }
+    }
+  } catch (e) {}
+
+  if (window.location.hash && window.location.hash.includes("data=")) {
+    try {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (e) {}
+  }
+
+  const state = structuredClone(DEFAULT_DATA);
   let isEnvelopeSealed = false;
   let isCandleBlown = false;
   let currentLightboxIndex = 0;
@@ -89,49 +104,33 @@
   let isMusicPlaying = false;
   let musicTimer = null;
 
-  function loadState() {
-    if (window.location.hash.startsWith("#data=")) {
-      try {
-        const encoded = window.location.hash.slice(6);
-        const decoded = decodeURIComponent(escape(atob(encoded)));
-        const parsed = JSON.parse(decoded);
-        return mergeWithDefaults(parsed);
-      } catch (e) {
-        console.warn("Invalid shared URL data", e);
+  function removeCustomizeControls() {
+    const selectors = [
+      "#open-personalize-btn",
+      "#footer-personalize-btn",
+      "#personalize-drawer",
+      "[data-open-personalize]",
+      "[data-personalize]",
+      "#customize-btn",
+      ".customize-btn",
+      ".personalize-btn"
+    ];
+    document.querySelectorAll(selectors.join(",")).forEach((el) => el.remove());
+
+    document.querySelectorAll("button, a").forEach((el) => {
+      const txt = (el.textContent || "").trim().toLowerCase();
+      if (
+        txt === "customize" ||
+        txt === "edit" ||
+        txt === "personalize" ||
+        txt.includes("دەستکاری") ||
+        txt.includes("تایبەتکردن")
+      ) {
+        if (el.id !== "seal-toggle-btn" && el.id !== "music-toggle-btn") {
+          el.remove();
+        }
       }
-    }
-
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        return mergeWithDefaults(JSON.parse(saved));
-      }
-    } catch (e) {
-      console.warn("Could not read localStorage", e);
-    }
-
-    return structuredClone(DEFAULT_DATA);
-  }
-
-  function mergeWithDefaults(partial) {
-    return {
-      ...structuredClone(DEFAULT_DATA),
-      ...partial,
-      memories: Array.isArray(partial.memories)
-        ? partial.memories
-        : structuredClone(DEFAULT_DATA.memories),
-      wishes: Array.isArray(partial.wishes)
-        ? partial.wishes
-        : structuredClone(DEFAULT_DATA.wishes)
-    };
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
-      console.warn("Storage quota exceeded", e);
-    }
+    });
   }
 
   function calculateDaysTogether(startDateStr) {
@@ -148,50 +147,70 @@
     return div.innerHTML;
   }
 
-  function renderAll() {
-    document.getElementById("brand-wordmark").textContent = `بۆ ${state.belovedName}`;
-    document.getElementById("hero-kicker").textContent = `جەژنی لەدایکبوونت پیرۆز · ${state.birthdayLabel}`;
-    document.getElementById("hero-title").textContent = state.heroTitle;
-    document.getElementById("hero-subtitle").textContent = state.heroSubtitle;
+  function setTextIfExists(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
 
-    document.getElementById("hero-image-frame").innerHTML = `
-      <img src="${escapeHTML(state.heroImage)}" alt="وێنەی ${escapeHTML(state.belovedName)}" />
-    `;
+  function setHTMLIfExists(id, html) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  }
+
+  function renderAll() {
+    removeCustomizeControls();
+
+    setTextIfExists("brand-wordmark", `بۆ ${state.belovedName}`);
+    setTextIfExists("hero-kicker", `جەژنی لەدایکبوونت پیرۆز · ${state.birthdayLabel}`);
+    setTextIfExists("hero-title", state.heroTitle);
+    setTextIfExists("hero-subtitle", state.heroSubtitle);
+
+    setHTMLIfExists(
+      "hero-image-frame",
+      `<img src="${escapeHTML(state.heroImage)}" alt="وێنەی ${escapeHTML(state.belovedName)}" />`
+    );
 
     const days = calculateDaysTogether(state.startDate);
-    document.getElementById("stat-days").textContent = days.toLocaleString("en-US");
-    document.getElementById("stat-years").textContent = `${state.celebratedYears} ساڵ`;
-    document.getElementById("stat-memories").textContent = state.memories.length;
-    document.getElementById("stat-wishes").textContent = state.wishes.length;
+    setTextIfExists("stat-days", days.toLocaleString("en-US"));
+    setTextIfExists("stat-years", `${state.celebratedYears} ساڵ`);
+    setTextIfExists("stat-memories", String(state.memories.length));
+    setTextIfExists("stat-wishes", String(state.wishes.length));
 
-    document.getElementById("letter-heading").textContent = `نامەیەک بۆ ${state.belovedName}`;
-    document.getElementById("letter-meta-sender").textContent = `لەلایەن: ${state.senderName}`;
-    document.getElementById("letter-meta-date").textContent = `بەروار: ${state.birthdayLabel}`;
+    setTextIfExists("letter-heading", `نامەیەک بۆ ${state.belovedName}`);
+    setTextIfExists("letter-meta-sender", `لەلایەن: ${state.senderName}`);
+    setTextIfExists("letter-meta-date", `بەروار: ${state.birthdayLabel}`);
     renderLetter();
 
     renderMemories();
 
-    document.getElementById("cake-image-frame").innerHTML = `
-      <img src="${escapeHTML(state.cakeImage)}" alt="کێکی لەدایکبوون" />
-    `;
-    document.getElementById("candle-beloved-meta").textContent = `تایبەت بە: ${state.belovedName}`;
-    document.getElementById("candle-date-meta").textContent = state.birthdayLabel;
+    setHTMLIfExists(
+      "cake-image-frame",
+      `<img src="${escapeHTML(state.cakeImage)}" alt="کێکی لەدایکبوون" />`
+    );
+    setTextIfExists("candle-beloved-meta", `تایبەت بە: ${state.belovedName}`);
+    setTextIfExists("candle-date-meta", state.birthdayLabel);
     renderCandleState();
 
     renderReasons();
-    document.getElementById("wishes-heading").textContent = `پیرۆزباییەکان بۆ ${state.belovedName}`;
+    setTextIfExists("wishes-heading", `پیرۆزباییەکان بۆ ${state.belovedName}`);
     renderWishes();
 
-    document.getElementById("footer-attribution").textContent =
-      `بە خۆشەویستییەوە دروستکراوە لەلایەن ${state.senderName} بۆ ${state.belovedName}`;
+    setTextIfExists(
+      "footer-attribution",
+      `بە خۆشەویستییەوە دروستکراوە لەلایەن ${state.senderName} بۆ ${state.belovedName}`
+    );
   }
 
   function renderLetter() {
     const article = document.getElementById("letter-article");
     const toggleBtn = document.getElementById("seal-toggle-btn");
 
-    toggleBtn.setAttribute("aria-pressed", String(isEnvelopeSealed));
-    toggleBtn.textContent = isEnvelopeSealed ? "کردنەوەی نامەکە" : "داخستنی زەرفەکە";
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-pressed", String(isEnvelopeSealed));
+      toggleBtn.textContent = isEnvelopeSealed ? "کردنەوەی نامەکە" : "داخستنی زەرفەکە";
+    }
+
+    if (!article) return;
 
     if (isEnvelopeSealed) {
       article.innerHTML = `
@@ -204,10 +223,13 @@
           </button>
         </div>
       `;
-      document.getElementById("unseal-inline-btn").addEventListener("click", () => {
-        isEnvelopeSealed = false;
-        renderLetter();
-      });
+      const unsealBtn = document.getElementById("unseal-inline-btn");
+      if (unsealBtn) {
+        unsealBtn.addEventListener("click", () => {
+          isEnvelopeSealed = false;
+          renderLetter();
+        });
+      }
       return;
     }
 
@@ -226,17 +248,19 @@
 
   function renderMemories() {
     const grid = document.getElementById("memories-grid");
+    if (!grid) return;
+
     grid.innerHTML = state.memories
       .map(
         (mem, index) => `
         <button type="button" class="memory-card" data-memory-index="${index}">
           <div class="memory-thumb">
-            <img src="${escapeHTML(mem.image)}" alt="${escapeHTML(mem.title)}" loading="lazy" />
+            <img src="${escapeHTML(mem.image)}" alt="${escapeHTML(mem.title || "یادگاری")}" loading="lazy" />
           </div>
           <div class="memory-body">
-            <span class="memory-date">${escapeHTML(mem.date)}</span>
-            <h3 class="memory-title">${escapeHTML(mem.title)}</h3>
-            <p class="memory-excerpt">${escapeHTML(mem.caption)}</p>
+            ${mem.date ? `<span class="memory-date">${escapeHTML(mem.date)}</span>` : ""}
+            ${mem.title ? `<h3 class="memory-title">${escapeHTML(mem.title)}</h3>` : ""}
+            ${mem.caption ? `<p class="memory-excerpt">${escapeHTML(mem.caption)}</p>` : ""}
           </div>
         </button>
       `
@@ -257,9 +281,10 @@
     const smoke = document.getElementById("candle-smoke");
     const statusArea = document.getElementById("candle-status-area");
 
-    flame.hidden = isCandleBlown;
-    glow.hidden = isCandleBlown;
-    smoke.hidden = !isCandleBlown;
+    if (flame) flame.hidden = isCandleBlown;
+    if (glow) glow.hidden = isCandleBlown;
+    if (smoke) smoke.hidden = !isCandleBlown;
+    if (!statusArea) return;
 
     if (!isCandleBlown) {
       statusArea.innerHTML = `
@@ -275,15 +300,20 @@
           </button>
         </div>
       `;
-      document.getElementById("relight-candle-btn").addEventListener("click", () => {
-        isCandleBlown = false;
-        renderCandleState();
-      });
+      const relightBtn = document.getElementById("relight-candle-btn");
+      if (relightBtn) {
+        relightBtn.addEventListener("click", () => {
+          isCandleBlown = false;
+          renderCandleState();
+        });
+      }
     }
   }
 
   function renderReasons() {
     const container = document.getElementById("reasons-list");
+    if (!container) return;
+
     container.innerHTML = state.reasons
       .map(
         (reason, i) => `
@@ -301,7 +331,8 @@
 
   function renderWishes() {
     const list = document.getElementById("wishes-list");
-    document.getElementById("stat-wishes").textContent = state.wishes.length;
+    setTextIfExists("stat-wishes", String(state.wishes.length));
+    if (!list) return;
 
     list.innerHTML = state.wishes
       .map(
@@ -319,26 +350,37 @@
   }
 
   function openLightbox(index) {
+    if (!state.memories.length) return;
     currentLightboxIndex = (index + state.memories.length) % state.memories.length;
     updateLightboxContent();
-    document.getElementById("lightbox-modal").hidden = false;
-    document.body.style.overflow = "hidden";
+    const modal = document.getElementById("lightbox-modal");
+    if (modal) {
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
   }
 
   function closeLightbox() {
-    document.getElementById("lightbox-modal").hidden = true;
-    document.body.style.overflow = "";
+    const modal = document.getElementById("lightbox-modal");
+    if (modal) {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+    }
   }
 
   function updateLightboxContent() {
     const mem = state.memories[currentLightboxIndex];
     if (!mem) return;
-    document.getElementById("lightbox-meta").textContent =
-      `${mem.date} · (${currentLightboxIndex + 1} لە ${state.memories.length})`;
-    document.getElementById("lightbox-media").innerHTML =
-      `<img src="${escapeHTML(mem.image)}" alt="${escapeHTML(mem.title)}" />`;
-    document.getElementById("lightbox-title").textContent = mem.title;
-    document.getElementById("lightbox-caption").textContent = mem.caption;
+    setTextIfExists(
+      "lightbox-meta",
+      `${mem.date || ""} · (${currentLightboxIndex + 1} لە ${state.memories.length})`
+    );
+    setHTMLIfExists(
+      "lightbox-media",
+      `<img src="${escapeHTML(mem.image)}" alt="${escapeHTML(mem.title || "یادگاری")}" />`
+    );
+    setTextIfExists("lightbox-title", mem.title || "");
+    setTextIfExists("lightbox-caption", mem.caption || "");
   }
 
   function toggleBirthdayMusic() {
@@ -348,8 +390,8 @@
     if (isMusicPlaying) {
       isMusicPlaying = false;
       clearTimeout(musicTimer);
-      btn.classList.remove("is-playing");
-      label.textContent = "لێدانی ئاوازی لەدایکبوون";
+      if (btn) btn.classList.remove("is-playing");
+      if (label) label.textContent = "لێدانی ئاوازی لەدایکبوون";
       return;
     }
 
@@ -362,8 +404,8 @@
     }
 
     isMusicPlaying = true;
-    btn.classList.add("is-playing");
-    label.textContent = "وەستاندنی ئاواز";
+    if (btn) btn.classList.add("is-playing");
+    if (label) label.textContent = "وەستاندنی ئاواز";
 
     const melody = [
       [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [349.23, 1], [329.63, 2],
@@ -399,267 +441,91 @@
     playNextNote();
   }
 
-  function openDrawer() {
-    populateDrawerInputs();
-    document.getElementById("personalize-drawer").hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeDrawer() {
-    document.getElementById("personalize-drawer").hidden = true;
-    document.body.style.overflow = "";
-    document.getElementById("drawer-copy-notice").hidden = true;
-    document.getElementById("drawer-upload-error").hidden = true;
-  }
-
-  function populateDrawerInputs() {
-    document.getElementById("input-beloved-name").value = state.belovedName;
-    document.getElementById("input-sender-name").value = state.senderName;
-    document.getElementById("input-birthday-label").value = state.birthdayLabel;
-    document.getElementById("input-start-date").value = state.startDate;
-    document.getElementById("input-celebrated-years").value = state.celebratedYears;
-    document.getElementById("input-hero-title").value = state.heroTitle;
-    document.getElementById("input-hero-subtitle").value = state.heroSubtitle;
-
-    document.getElementById("reset-hero-photo-btn").hidden =
-      state.heroImage === DEFAULT_DATA.heroImage;
-
-    document.getElementById("input-letter-salutation").value = state.letterSalutation;
-    document.getElementById("input-letter-body").value = state.letterBody;
-    document.getElementById("input-letter-closing").value = state.letterClosing;
-    document.getElementById("input-secret-promise").value = state.secretPromise;
-
-    renderDrawerMemories();
-  }
-
-  function renderDrawerMemories() {
-    const container = document.getElementById("drawer-memories-list");
-    container.innerHTML = state.memories
-      .map(
-        (mem, idx) => `
-        <div class="drawer-memory-card" data-idx="${idx}">
-          <div class="drawer-memory-top">
-            <img src="${escapeHTML(mem.image)}" alt="" class="drawer-memory-preview" />
-            <label class="btn btn-outline btn-xs">
-              <span>گۆڕینی وێنە</span>
-              <input type="file" accept="image/*" class="sr-only drawer-mem-file" data-idx="${idx}" />
-            </label>
-          </div>
-          <div class="form-grid-2">
-            <div class="form-field">
-              <label class="form-label">ناونیشانی یادگاری</label>
-              <input type="text" class="form-input drawer-mem-title" data-idx="${idx}" value="${escapeHTML(mem.title)}" />
-            </div>
-            <div class="form-field">
-              <label class="form-label">بەروار</label>
-              <input type="text" class="form-input drawer-mem-date" data-idx="${idx}" value="${escapeHTML(mem.date)}" />
-            </div>
-          </div>
-          <div class="form-field" style="margin-bottom:0;">
-            <label class="form-label">وەسفی یادگاری</label>
-            <textarea rows="2" class="form-textarea drawer-mem-caption" data-idx="${idx}">${escapeHTML(mem.caption)}</textarea>
-          </div>
-        </div>
-      `
-      )
-      .join("");
-
-    container.querySelectorAll(".drawer-mem-file").forEach((input) => {
-      input.addEventListener("change", (e) => {
-        const idx = Number(input.dataset.idx);
-        const file = e.target.files?.[0];
-        if (!file) return;
-        readImageAsDataUrl(file, (dataUrl) => {
-          state.memories[idx].image = dataUrl;
-          saveState();
-          renderAll();
-          renderDrawerMemories();
-        });
-      });
-    });
-  }
-
-  function readImageAsDataUrl(file, onSuccess) {
-    const errorEl = document.getElementById("drawer-upload-error");
-    errorEl.hidden = true;
-
-    if (file.size > 3.5 * 1024 * 1024) {
-      errorEl.textContent = "قەبارەی وێنەکە زۆر گەورەیە (تکایە وێنەی کەمتر لە ٣.٥ مێگابایت هەڵبژێرە).";
-      errorEl.hidden = false;
-      return;
+  function bindEvents() {
+    const musicBtn = document.getElementById("music-toggle-btn");
+    if (musicBtn) {
+      musicBtn.addEventListener("click", toggleBirthdayMusic);
     }
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      onSuccess(reader.result);
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function applyDrawerChanges() {
-    state.belovedName = document.getElementById("input-beloved-name").value.trim() || DEFAULT_DATA.belovedName;
-    state.senderName = document.getElementById("input-sender-name").value.trim() || DEFAULT_DATA.senderName;
-    state.birthdayLabel = document.getElementById("input-birthday-label").value.trim() || DEFAULT_DATA.birthdayLabel;
-    state.startDate = document.getElementById("input-start-date").value || DEFAULT_DATA.startDate;
-    state.celebratedYears = Math.max(1, Number(document.getElementById("input-celebrated-years").value) || 1);
-    state.heroTitle = document.getElementById("input-hero-title").value.trim() || DEFAULT_DATA.heroTitle;
-    state.heroSubtitle = document.getElementById("input-hero-subtitle").value.trim() || DEFAULT_DATA.heroSubtitle;
-
-    state.letterSalutation = document.getElementById("input-letter-salutation").value.trim() || DEFAULT_DATA.letterSalutation;
-    state.letterBody = document.getElementById("input-letter-body").value.trim() || DEFAULT_DATA.letterBody;
-    state.letterClosing = document.getElementById("input-letter-closing").value.trim() || DEFAULT_DATA.letterClosing;
-    state.secretPromise = document.getElementById("input-secret-promise").value.trim() || DEFAULT_DATA.secretPromise;
-
-    document.querySelectorAll(".drawer-mem-title").forEach((el) => {
-      const idx = Number(el.dataset.idx);
-      state.memories[idx].title = el.value.trim() || state.memories[idx].title;
-    });
-    document.querySelectorAll(".drawer-mem-date").forEach((el) => {
-      const idx = Number(el.dataset.idx);
-      state.memories[idx].date = el.value.trim() || state.memories[idx].date;
-    });
-    document.querySelectorAll(".drawer-mem-caption").forEach((el) => {
-      const idx = Number(el.dataset.idx);
-      state.memories[idx].caption = el.value.trim() || state.memories[idx].caption;
-    });
-
-    saveState();
-    renderAll();
-  }
-
-  function bindEvents() {
-    document.getElementById("music-toggle-btn").addEventListener("click", toggleBirthdayMusic);
-
-    document.getElementById("seal-toggle-btn").addEventListener("click", () => {
-      isEnvelopeSealed = !isEnvelopeSealed;
-      renderLetter();
-    });
-
-    document.getElementById("candle-svg-btn").addEventListener("click", () => {
-      isCandleBlown = true;
-      renderCandleState();
-    });
-
-    document.getElementById("wish-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const authorInput = document.getElementById("wish-author");
-      const msgInput = document.getElementById("wish-message");
-      const errorEl = document.getElementById("wish-error");
-
-      const author = authorInput.value.trim();
-      const message = msgInput.value.trim();
-
-      if (!author || !message) {
-        errorEl.textContent = "تکایە ناو و پەیامی پیرۆزباییەکەت بنووسە.";
-        errorEl.hidden = false;
-        return;
-      }
-
-      errorEl.hidden = true;
-      state.wishes.unshift({
-        id: `w_${Date.now()}`,
-        author,
-        message,
-        date: "ئێستا"
+    const sealBtn = document.getElementById("seal-toggle-btn");
+    if (sealBtn) {
+      sealBtn.addEventListener("click", () => {
+        isEnvelopeSealed = !isEnvelopeSealed;
+        renderLetter();
       });
+    }
 
-      saveState();
-      renderWishes();
-      authorInput.value = "";
-      msgInput.value = "";
-    });
+    const candleBtn = document.getElementById("candle-svg-btn");
+    if (candleBtn) {
+      candleBtn.addEventListener("click", () => {
+        isCandleBlown = true;
+        renderCandleState();
+      });
+    }
 
-    document.getElementById("lightbox-close-btn").addEventListener("click", closeLightbox);
-    document.getElementById("lightbox-modal").addEventListener("click", (e) => {
-      if (e.target.id === "lightbox-modal") closeLightbox();
-    });
-    document.getElementById("lightbox-prev-btn").addEventListener("click", () => {
-      openLightbox(currentLightboxIndex - 1);
-    });
-    document.getElementById("lightbox-next-btn").addEventListener("click", () => {
-      openLightbox(currentLightboxIndex + 1);
-    });
+    const wishForm = document.getElementById("wish-form");
+    if (wishForm) {
+      wishForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const authorInput = document.getElementById("wish-author");
+        const msgInput = document.getElementById("wish-message");
+        const errorEl = document.getElementById("wish-error");
 
-    document.getElementById("open-personalize-btn").addEventListener("click", openDrawer);
-    document.getElementById("footer-personalize-btn").addEventListener("click", openDrawer);
-    document.getElementById("drawer-close-btn").addEventListener("click", closeDrawer);
-    document.getElementById("personalize-drawer").addEventListener("click", (e) => {
-      if (e.target.id === "personalize-drawer") closeDrawer();
-    });
+        const author = authorInput ? authorInput.value.trim() : "";
+        const message = msgInput ? msgInput.value.trim() : "";
 
-    document.querySelectorAll(".drawer-tab").forEach((tabBtn) => {
-      tabBtn.addEventListener("click", () => {
-        const target = tabBtn.dataset.tab;
-        document.querySelectorAll(".drawer-tab").forEach((b) => {
-          const active = b.dataset.tab === target;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", String(active));
+        if (!author || !message) {
+          if (errorEl) {
+            errorEl.textContent = "تکایە ناو و پەیامی پیرۆزباییەکەت بنووسە.";
+            errorEl.hidden = false;
+          }
+          return;
+        }
+
+        if (errorEl) errorEl.hidden = true;
+        state.wishes.unshift({
+          id: `w_${Date.now()}`,
+          author,
+          message,
+          date: "ئێستا"
         });
-        document.querySelectorAll(".tab-panel").forEach((panel) => {
-          panel.hidden = panel.id !== `tab-panel-${target}`;
-        });
+
+        renderWishes();
+        if (authorInput) authorInput.value = "";
+        if (msgInput) msgInput.value = "";
       });
-    });
+    }
 
-    document.getElementById("input-hero-photo").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      readImageAsDataUrl(file, (dataUrl) => {
-        state.heroImage = dataUrl;
-        document.getElementById("reset-hero-photo-btn").hidden = false;
-        saveState();
-        renderAll();
+    const lightboxClose = document.getElementById("lightbox-close-btn");
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", closeLightbox);
+    }
+
+    const lightboxModal = document.getElementById("lightbox-modal");
+    if (lightboxModal) {
+      lightboxModal.addEventListener("click", (e) => {
+        if (e.target.id === "lightbox-modal") closeLightbox();
       });
-    });
+    }
 
-    document.getElementById("reset-hero-photo-btn").addEventListener("click", () => {
-      state.heroImage = DEFAULT_DATA.heroImage;
-      document.getElementById("reset-hero-photo-btn").hidden = true;
-      saveState();
-      renderAll();
-    });
+    const lightboxPrev = document.getElementById("lightbox-prev-btn");
+    if (lightboxPrev) {
+      lightboxPrev.addEventListener("click", () => {
+        openLightbox(currentLightboxIndex - 1);
+      });
+    }
 
-    document.getElementById("drawer-save-close-btn").addEventListener("click", () => {
-      applyDrawerChanges();
-      closeDrawer();
-    });
-
-    document.getElementById("drawer-reset-btn").addEventListener("click", () => {
-      state = structuredClone(DEFAULT_DATA);
-      localStorage.removeItem(STORAGE_KEY);
-      history.replaceState(null, "", window.location.pathname);
-      populateDrawerInputs();
-      renderAll();
-    });
-
-    document.getElementById("drawer-copy-link-btn").addEventListener("click", async () => {
-      applyDrawerChanges();
-      const shareablePayload = {
-        ...state,
-        heroImage: state.heroImage.startsWith("data:") ? DEFAULT_DATA.heroImage : state.heroImage,
-        memories: state.memories.map((m, i) => ({
-          ...m,
-          image: m.image.startsWith("data:") ? DEFAULT_DATA.memories[i]?.image : m.image
-        }))
-      };
-
-      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(shareablePayload))));
-      const shareUrl = `${window.location.origin}${window.location.pathname}#data=${encoded}`;
-
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        const notice = document.getElementById("drawer-copy-notice");
-        notice.textContent = "لینکی تایبەت بە گۆڕانکارییەکانت کۆپی کرا!";
-        notice.hidden = false;
-      } catch {
-        window.location.hash = `data=${encoded}`;
-      }
-    });
+    const lightboxNext = document.getElementById("lightbox-next-btn");
+    if (lightboxNext) {
+      lightboxNext.addEventListener("click", () => {
+        openLightbox(currentLightboxIndex + 1);
+      });
+    }
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (!document.getElementById("lightbox-modal").hidden) closeLightbox();
-        if (!document.getElementById("personalize-drawer").hidden) closeDrawer();
+        const modal = document.getElementById("lightbox-modal");
+        if (modal && !modal.hidden) closeLightbox();
       }
     });
   }
